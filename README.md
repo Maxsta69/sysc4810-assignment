@@ -36,6 +36,7 @@ The Problem 2-4 Directory contains the Flask application and password-handling c
 From the repository's Problem 2-4 directory:
 
 `cd "Problem 2-4"`
+
 `python app.py`
 
 Open the following address in your browser:
@@ -65,7 +66,9 @@ for other roles, update a test account's role directly in the local SQLite datab
 database viewer or SQL:
 
 `UPDATE users`
+
 `SET role = 'Premium Client'`
+
 `WHERE username = 'TestUser';`
 
 `SELECT username, role FROM users;`
