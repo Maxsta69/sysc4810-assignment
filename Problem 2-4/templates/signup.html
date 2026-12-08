@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>justInvest - Sign Up</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3f4f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 2px 10px #ccc;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 15px;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+
+<body>
+<div class="container">
+    <h2>justInvest</h2>
+    <h3>Create an Account</h3>
+
+    {% if message %}
+        <p class="{{ message_type }}">{{ message }}</p>
+    {% endif %}
+
+    <form method="POST" action="/signup">
+
+        <label>Username</label>
+        <input type="text" name="username" required maxlength="64">
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <label>Confirm Password</label>
+        <input type="password" name="confirm_password" required>
+
+        <h4>Password Requirements</h4>
+        <ul>
+            <li>8-12 characters</li>
+            <li>One uppercase letter</li>
+            <li>One lowercase letter</li>
+            <li>One numerical digit</li>
+            <li>One special character: ! @ # $ % * &</li>
+            <li>Cannot match your username</li>
+            <li>Cannot appear on the weak password list</li>
+        </ul>
+
+        <p>Account type: Client</p>
+
+        <button type="submit">Create Account</button>
+        
+    </form>
+
+    <p>Already have an account?
+        <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+</div>
+</body>
+</html>
